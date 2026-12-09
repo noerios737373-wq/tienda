@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Punto de venta">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icono.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Punto de venta</title>
+</head>
+<body>
+  <header class="barra-superior">
+    <h1 id="nombre-tienda">Punto de venta</h1>
+    <nav class="pestanas" aria-label="Secciones">
+      <button class="pestana activa" data-vista="vender"><span class="ico">🛒</span><span>Vender</span></button>
+      <button class="pestana" data-vista="productos"><span class="ico">📦</span><span>Productos</span></button>
+      <button class="pestana" data-vista="ventas"><span class="ico">📊</span><span>Ventas</span></button>
+    </nav>
+    <button class="btn-icono" id="btn-ajustes" aria-label="Ajustes">⚙️</button>
+  </header>
+
+  <main>
+    <!-- ============ VENDER ============ -->
+    <section class="vista activa" id="vista-vender">
+      <div class="catalogo">
+        <div class="buscador">
+          <input type="search" id="buscar" placeholder="🔍 Buscar producto…" autocomplete="off">
+        </div>
+        <div class="chips" id="categorias"></div>
+        <div class="rejilla" id="rejilla-productos"></div>
+      </div>
+
+      <aside class="carrito" id="carrito">
+        <div class="carrito-cabecera">
+          <h2>Venta actual</h2>
+          <button class="btn-texto" id="btn-vaciar">Vaciar</button>
+          <button class="btn-icono solo-movil" id="btn-cerrar-carrito" aria-label="Cerrar">✕</button>
+        </div>
+        <ul class="carrito-lista" id="carrito-lista"></ul>
+        <div class="carrito-pie">
+          <div class="total-fila"><span>Total</span><strong id="carrito-total">$0</strong></div>
+          <button class="btn btn-principal btn-grande" id="btn-cobrar">Cobrar</button>
+        </div>
+      </aside>
+
+      <!-- Barra inferior para teléfono -->
+      <button class="barra-cobro solo-movil" id="barra-cobro">
+        <span class="barra-info"><span id="barra-cantidad">0 artículos</span><small>Toca para ver</small></span>
+        <strong id="barra-total">$0</strong>
+      </button>
+    </section>
+
+    <!-- ============ PRODUCTOS ============ -->
+    <section class="vista" id="vista-productos">
+      <div class="vista-cabecera">
+        <input type="search" id="buscar-productos" placeholder="🔍 Buscar…" autocomplete="off">
+        <button class="btn btn-principal" id="btn-nuevo-producto">+ Nuevo producto</button>
+      </div>
+      <ul class="lista-productos" id="lista-productos"></ul>
+    </section>
+
+    <!-- ============ VENTAS ============ -->
+    <section class="vista" id="vista-ventas">
+      <div class="vista-cabecera">
+        <button class="btn btn-secundario" id="dia-anterior" aria-label="Día anterior">◀</button>
+        <input type="date" id="fecha-ventas">
+        <button class="btn btn-secundario" id="dia-siguiente" aria-label="Día siguiente">▶</button>
+      </div>
+      <div class="resumen" id="resumen"></div>
+      <ul class="lista-ventas" id="lista-ventas"></ul>
+    </section>
+  </main>
+
+  <!-- ============ DIÁLOGOS ============ -->
+  <dialog id="dlg-cobrar">
+    <form method="dialog" class="dlg">
+      <h2>Cobrar</h2>
+      <div class="cobro-total" id="cobro-total">$0</div>
+      <div class="metodos">
+        <label><input type="radio" name="metodo" value="efectivo" checked><span>💵 Efectivo</span></label>
+        <label><input type="radio" name="metodo" value="tarjeta"><span>💳 Tarjeta</span></label>
+        <label><input type="radio" name="metodo" value="transferencia"><span>📱 Transferencia</span></label>
+      </div>
+      <div id="zona-efectivo">
+        <label class="campo">¿Con cuánto paga?
+          <input type="number" id="recibido" inputmode="decimal" min="0" step="0.01" placeholder="0">
+        </label>
+        <div class="rapidos" id="billetes"></div>
+        <div class="cambio" id="cambio">Cambio: $0</div>
+      </div>
+      <div class="dlg-botones">
+        <button value="cancelar" class="btn btn-secundario" formnovalidate>Cancelar</button>
+        <button value="ok" class="btn btn-principal btn-grande" id="btn-confirmar-cobro">✓ Confirmar venta</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-libre">
+    <form method="dialog" class="dlg">
+      <h2>Monto libre</h2>
+      <label class="campo">Importe
+        <input type="number" id="libre-precio" inputmode="decimal" min="0.01" step="0.01" required placeholder="0">
+      </label>
+      <label class="campo">Descripción (opcional)
+        <input type="text" id="libre-nombre" maxlength="60" placeholder="Varios">
+      </label>
+      <div class="dlg-botones">
+        <button value="cancelar" class="btn btn-secundario" formnovalidate>Cancelar</button>
+        <button value="ok" class="btn btn-principal">Agregar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-producto" class="pantalla">
+    <form method="dialog" id="form-producto">
+      <div class="pantalla-cabecera">
+        <button value="cancelar" class="btn-icono" formnovalidate aria-label="Volver">←</button>
+        <h2 id="producto-titulo">Nuevo producto</h2>
+        <button value="ok" class="btn btn-principal">Guardar</button>
+      </div>
+      <div class="pantalla-cuerpo">
+        <label class="foto-grande" id="foto-vista-cont">
+          <div class="foto-vista" id="foto-vista"><span>📷</span></div>
+          <span class="btn btn-secundario" id="txt-foto">Tomar o elegir foto</span>
+          <input type="file" id="input-foto" accept="image/*" hidden>
+        </label>
+        <button type="button" class="btn-texto" id="btn-quitar-foto">Quitar foto</button>
+
+        <label class="campo">Nombre
+          <input type="text" name="nombre" maxlength="60" required placeholder="Ej. Refresco 600 ml">
+        </label>
+        <div class="dos-columnas">
+          <label class="campo">Precio
+            <input type="number" name="precio" inputmode="decimal" min="0" step="0.01" required placeholder="0">
+          </label>
+          <label class="campo">Inventario
+            <input type="number" name="stock" inputmode="numeric" step="1" placeholder="—">
+          </label>
+        </div>
+        <label class="campo">Categoría
+          <input type="text" name="categoria" maxlength="30" list="lista-categorias" placeholder="Ej. Bebidas">
+          <datalist id="lista-categorias"></datalist>
+        </label>
+
+        <button value="ok" class="btn btn-principal btn-grande">Guardar</button>
+        <button type="button" class="btn btn-peligro" id="btn-borrar-producto">Borrar producto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-ajustes">
+    <form method="dialog" class="dlg">
+      <h2>Ajustes</h2>
+      <label class="campo">Nombre de la tienda
+        <input type="text" id="aj-tienda" maxlength="40" required>
+      </label>
+      <label class="campo">Símbolo de moneda
+        <input type="text" id="aj-moneda" maxlength="4" required>
+      </label>
+      <div class="dlg-botones">
+        <button value="cancelar" class="btn btn-secundario" formnovalidate>Cancelar</button>
+        <button value="ok" class="btn btn-principal">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

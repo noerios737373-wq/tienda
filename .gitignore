@@ -1,0 +1,5 @@
+# Datos de la tienda (ventas, productos y fotos subidas): se crean al usar la app
+data/
+node_modules/
+.claude/
+*.tmp

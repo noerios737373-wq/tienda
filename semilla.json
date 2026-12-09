@@ -1,0 +1,222 @@
+[
+  {
+    "id": "p1",
+    "nombre": "Refresco de cola 600 ml",
+    "precio": 18,
+    "categoria": "Bebidas",
+    "emoji": "",
+    "color": "#ef4444",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Cola_Turka_bottle_and_glass.jpg/500px-Cola_Turka_bottle_and_glass.jpg"
+  },
+  {
+    "id": "p2",
+    "nombre": "Agua natural 1 L",
+    "precio": 14,
+    "categoria": "Bebidas",
+    "emoji": "",
+    "color": "#3b82f6",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Plastic_Water_Bottle.jpg/500px-Plastic_Water_Bottle.jpg"
+  },
+  {
+    "id": "p3",
+    "nombre": "Jugo de naranja 1 L",
+    "precio": 32,
+    "categoria": "Bebidas",
+    "emoji": "",
+    "color": "#f97316",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/A_person_pouring_an_orange_juice_in_a_childs_glass.jpg/500px-A_person_pouring_an_orange_juice_in_a_childs_glass.jpg"
+  },
+  {
+    "id": "p4",
+    "nombre": "Leche entera 1 L",
+    "precio": 28,
+    "categoria": "Lácteos y huevo",
+    "emoji": "",
+    "color": "#3b82f6",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/A_carton_of_mik_and_cup_on_a_table_at_home.jpg/500px-A_carton_of_mik_and_cup_on_a_table_at_home.jpg"
+  },
+  {
+    "id": "p5",
+    "nombre": "Huevo blanco 12 pzas",
+    "precio": 48,
+    "categoria": "Lácteos y huevo",
+    "emoji": "",
+    "color": "#f59e0b",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/2020-05-05_19_27_12_An_open_carton_of_a_dozen_Large_Grade_A_Chicken_Eggs_from_Egg-land%27s_Best_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/500px-thumbnail.jpg"
+  },
+  {
+    "id": "p6",
+    "nombre": "Queso fresco 400 g",
+    "precio": 75,
+    "categoria": "Lácteos y huevo",
+    "emoji": "",
+    "color": "#f59e0b",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Queso_fresco.JPG/500px-Queso_fresco.JPG"
+  },
+  {
+    "id": "p7",
+    "nombre": "Pan de caja",
+    "precio": 48,
+    "categoria": "Panadería",
+    "emoji": "",
+    "color": "#92400e",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Tin_Loaf_-_one_slash_in_the_crust.jpg/500px-Tin_Loaf_-_one_slash_in_the_crust.jpg"
+  },
+  {
+    "id": "p8",
+    "nombre": "Bolillo",
+    "precio": 3,
+    "categoria": "Panadería",
+    "emoji": "",
+    "color": "#92400e",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Bolillos_rolls.JPG/500px-Bolillos_rolls.JPG"
+  },
+  {
+    "id": "p9",
+    "nombre": "Concha",
+    "precio": 12,
+    "categoria": "Panadería",
+    "emoji": "",
+    "color": "#ec4899",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Concha_%28pan_dulce_mexicano%29_02.JPG/500px-Concha_%28pan_dulce_mexicano%29_02.JPG"
+  },
+  {
+    "id": "p10",
+    "nombre": "Arroz 1 kg",
+    "precio": 34,
+    "categoria": "Abarrotes",
+    "emoji": "",
+    "color": "#6b7280",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Uncooked_ST25_rice_on_bamboo_surface.jpg/500px-Uncooked_ST25_rice_on_bamboo_surface.jpg"
+  },
+  {
+    "id": "p11",
+    "nombre": "Frijol negro 1 kg",
+    "precio": 42,
+    "categoria": "Abarrotes",
+    "emoji": "",
+    "color": "#6b7280",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Black_Beans_2.JPG/500px-Black_Beans_2.JPG"
+  },
+  {
+    "id": "p12",
+    "nombre": "Aceite vegetal 1 L",
+    "precio": 46,
+    "categoria": "Abarrotes",
+    "emoji": "",
+    "color": "#f59e0b",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Bottle_1_liter_Sunflower_refined_oil.jpg/500px-Bottle_1_liter_Sunflower_refined_oil.jpg"
+  },
+  {
+    "id": "p13",
+    "nombre": "Azúcar 1 kg",
+    "precio": 32,
+    "categoria": "Abarrotes",
+    "emoji": "",
+    "color": "#6b7280",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Cube_sugar_bowl_at_Matching_Green%2C_Essex%2C_England.jpg/500px-Cube_sugar_bowl_at_Matching_Green%2C_Essex%2C_England.jpg"
+  },
+  {
+    "id": "p14",
+    "nombre": "Café molido 250 g",
+    "precio": 68,
+    "categoria": "Abarrotes",
+    "emoji": "",
+    "color": "#92400e",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Coarsely_grounded_coffee_beans_in_white_bowl_with_intact_roasted_bean.png/500px-Coarsely_grounded_coffee_beans_in_white_bowl_with_intact_roasted_bean.png"
+  },
+  {
+    "id": "p15",
+    "nombre": "Atún en lata 140 g",
+    "precio": 24,
+    "categoria": "Abarrotes",
+    "emoji": "",
+    "color": "#14b8a6",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Tuna_can_%282%29.jpg/500px-Tuna_can_%282%29.jpg"
+  },
+  {
+    "id": "p16",
+    "nombre": "Papas fritas 45 g",
+    "precio": 19,
+    "categoria": "Botanas y galletas",
+    "emoji": "",
+    "color": "#f59e0b",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Opened_bag_of_Ruffles_All_Dressed_potato_chips_%28cropped%29.jpg/500px-Opened_bag_of_Ruffles_All_Dressed_potato_chips_%28cropped%29.jpg"
+  },
+  {
+    "id": "p17",
+    "nombre": "Galletas con chispas",
+    "precio": 25,
+    "categoria": "Botanas y galletas",
+    "emoji": "",
+    "color": "#92400e",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/6cookies.JPG/500px-6cookies.JPG"
+  },
+  {
+    "id": "p18",
+    "nombre": "Plátano 1 kg",
+    "precio": 26,
+    "categoria": "Frutas y verduras",
+    "emoji": "",
+    "color": "#f59e0b",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Single_bananas_in_a_bunch.jpg/500px-Single_bananas_in_a_bunch.jpg"
+  },
+  {
+    "id": "p19",
+    "nombre": "Manzana roja 1 kg",
+    "precio": 48,
+    "categoria": "Frutas y verduras",
+    "emoji": "",
+    "color": "#ef4444",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/500px-Red_Apple.jpg"
+  },
+  {
+    "id": "p20",
+    "nombre": "Jitomate 1 kg",
+    "precio": 30,
+    "categoria": "Frutas y verduras",
+    "emoji": "",
+    "color": "#ef4444",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Fresh_tomatoes_0.jpg/500px-Fresh_tomatoes_0.jpg"
+  },
+  {
+    "id": "p21",
+    "nombre": "Jabón de tocador",
+    "precio": 18,
+    "categoria": "Limpieza",
+    "emoji": "",
+    "color": "#14b8a6",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Soap_in_blue_dish.JPG/500px-Soap_in_blue_dish.JPG"
+  },
+  {
+    "id": "p22",
+    "nombre": "Papel higiénico 4 rollos",
+    "precio": 38,
+    "categoria": "Limpieza",
+    "emoji": "",
+    "color": "#6366f1",
+    "stock": null,
+    "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Toilet_paper_roll.jpg/500px-Toilet_paper_roll.jpg"
+  }
+]
