@@ -36,14 +36,38 @@ function aviso(texto, tipo = '') {
 }
 
 async function api(metodo, ruta, cuerpo) {
-  const res = await fetch('/api/' + ruta, {
-    method: metodo,
-    headers: cuerpo ? { 'Content-Type': 'application/json' } : {},
-    body: cuerpo ? JSON.stringify(cuerpo) : undefined,
-  });
+  const headers = { 'x-pin': localStorage.getItem('pin') || '' };
+  if (cuerpo) headers['Content-Type'] = 'application/json';
+  const res = await fetch('/api/' + ruta, { method: metodo, headers, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
   const json = await res.json().catch(() => ({}));
+  // La tienda tiene PIN y no lo tenemos (o cambió): pedirlo y reintentar
+  if (res.status === 401 && json.pin) {
+    await pedirPin(localStorage.getItem('pin') ? 'PIN incorrecto, intenta de nuevo' : '');
+    return api(metodo, ruta, cuerpo);
+  }
   if (!res.ok) throw new Error(json.error || 'Error de conexión');
   return json;
+}
+
+let esperaPin = null;
+function pedirPin(mensaje) {
+  if (esperaPin) return esperaPin; // varias peticiones a la vez: un solo cuadro
+  esperaPin = new Promise((resolve) => {
+    const dlg = $('#dlg-pin');
+    $('#pin-error').textContent = mensaje;
+    $('#pin-valor').value = '';
+    dlg.oncancel = (e) => e.preventDefault(); // no se puede cerrar sin PIN
+    dlg.showModal();
+    $('#pin-valor').focus();
+    dlg.querySelector('form').onsubmit = (e) => {
+      e.preventDefault();
+      localStorage.setItem('pin', $('#pin-valor').value.trim());
+      dlg.close();
+      esperaPin = null;
+      resolve();
+    };
+  });
+  return esperaPin;
 }
 
 async function recargar() {

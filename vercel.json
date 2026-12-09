@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/:ruta*", "destination": "/api/index?__ruta=/api/:ruta*" },
+    { "source": "/fotos/:nombre", "destination": "/api/index?__ruta=/fotos/:nombre" }
+  ],
+  "functions": {
+    "api/index.js": { "maxDuration": 10 }
+  }
+}
