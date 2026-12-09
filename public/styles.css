@@ -422,3 +422,17 @@ dialog.pantalla[open] { animation: entrar .2s ease; }
   .tecla span { font-size: 1.7rem; }
   .pin-puntos { margin-top: 16px; }
 }
+
+/* Nombre de la marca en cursiva */
+.barra-superior h1.marca {
+  font-family: 'Dancing Script', 'Brush Script MT', cursive;
+  font-weight: 700; font-size: 1.9rem; line-height: 1; letter-spacing: .01em;
+  color: var(--primario); overflow: visible; padding: 2px 4px 2px 0;
+}
+@media (max-width: 599px) { .barra-superior h1.marca { font-size: 1.7rem; } }
+/* Título centrado: en teléfono ocupa toda la barra; en PC flota al centro y las pestañas quedan a la derecha */
+.barra-superior h1.marca { text-align: center; padding: 2px 4px; }
+@media (min-width: 900px) {
+  .barra-superior { position: sticky; justify-content: flex-end; min-height: 60px; }
+  .barra-superior h1.marca { position: absolute; left: 50%; transform: translateX(-50%); flex: none; pointer-events: none; }
+}

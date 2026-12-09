@@ -1,6 +1,6 @@
 {
-  "name": "Punto de venta",
-  "short_name": "Ventas",
+  "name": "LitePoint",
+  "short_name": "LitePoint",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f3f4f6",

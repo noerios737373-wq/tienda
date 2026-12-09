@@ -127,8 +127,6 @@ $$('.pestana').forEach((b) => b.addEventListener('click', () => mostrarVista(b.d
 document.addEventListener('visibilitychange', () => { if (!document.hidden) recargar(); });
 
 function pintarTodo() {
-  $('#nombre-tienda').textContent = datos.config.tienda;
-  document.title = datos.config.tienda;
   pintarCategorias();
   pintarRejilla();
   pintarCarrito();
