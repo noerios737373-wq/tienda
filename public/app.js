@@ -32,7 +32,7 @@ function aviso(texto, tipo = '') {
   el.textContent = texto;
   el.className = `aviso visible ${tipo}`;
   clearTimeout(temporizadorAviso);
-  temporizadorAviso = setTimeout(() => el.classList.remove('visible'), 2200);
+  temporizadorAviso = setTimeout(() => el.classList.remove('visible'), tipo === 'error' ? 6000 : 2200);
 }
 
 async function api(metodo, ruta, cuerpo) {
@@ -74,8 +74,8 @@ async function recargar() {
   try {
     datos = await api('GET', 'datos');
     pintarTodo();
-  } catch {
-    aviso('No hay conexión con el servidor', 'error');
+  } catch (err) {
+    aviso(err.message === 'Failed to fetch' ? 'No hay conexión con el servidor' : err.message, 'error');
   }
 }
 

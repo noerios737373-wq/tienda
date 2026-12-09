@@ -30,15 +30,28 @@ La primera vez se cargan 22 productos de ejemplo (`semilla.json`) con fotos de W
 
 ## Publicarlo en internet con Vercel
 
-En Vercel no se pueden guardar archivos, así que ahí los productos, ventas y fotos se guardan en una base de datos **Upstash Redis** (tiene plan gratuito). En tu computadora sigue usando la carpeta `data/`. Los datos de la PC **no** se copian solos a Vercel.
+En Vercel no se pueden guardar archivos, así que ahí los productos, ventas y fotos se guardan en **MongoDB Atlas**. En tu computadora sigue usando la carpeta `data/`, salvo que también le pongas `MONGODB_URI`. Los datos de la PC **no** se copian solos a MongoDB.
 
 1. Sube el proyecto a GitHub (`git push`).
-2. En [vercel.com](https://vercel.com) → **Add New → Project** → importa el repositorio `tienda`. No cambies nada de la configuración de compilación (ya está en `vercel.json`) y pulsa **Deploy**.
-3. En el proyecto de Vercel → pestaña **Storage** → **Create Database** → elige **Upstash** (Redis) → conéctala al proyecto. Esto crea solas las variables `KV_REST_API_URL` y `KV_REST_API_TOKEN`.
-4. **Muy recomendado:** en **Settings → Environment Variables** agrega `POS_PIN` con un número que solo tú sepas (por ejemplo `4821`). Sin PIN, cualquiera con el enlace podría ver tus ventas y cambiar precios.
-5. En **Deployments**, vuelve a desplegar (⋯ → **Redeploy**) para que tome las variables.
+2. En **MongoDB Atlas** → **Network Access** → **Add IP Address** → **Allow access from anywhere** (`0.0.0.0/0`). Vercel no tiene una IP fija, así que sin esto no podrá conectarse.
+3. En Vercel → tu proyecto → **Settings → Environment Variables**, agrega:
+   - `MONGODB_URI`: la cadena de conexión de Atlas (`mongodb+srv://usuario:contraseña@...mongodb.net`).
+   - `POS_PIN` (**muy recomendado**): un número que solo tú sepas. Sin PIN, cualquiera con el enlace podría ver tus ventas y cambiar precios.
+4. En **Deployments**, vuelve a desplegar (⋯ → **Redeploy**) para que tome las variables.
 
-La primera vez que abras la página se cargará el catálogo de ejemplo. Si pusiste PIN, cada teléfono o iPad lo pedirá una sola vez.
+La primera vez se crea la base de datos `tienda` con el catálogo de ejemplo. Si pusiste PIN, cada teléfono o iPad lo pedirá una sola vez.
+
+Nunca pongas la cadena de conexión en el código ni la subas a GitHub: va solo en las variables de Vercel o en un archivo `.env` local (que está en `.gitignore`).
+
+### Usar MongoDB también en la PC (opcional)
+
+Crea un archivo `.env` copiando `.env.example`, pon tu `MONGODB_URI` y arranca con:
+
+```bash
+npm run start:env
+```
+
+Así la PC y Vercel comparten los mismos productos y ventas.
 
 ### Cómo está organizado
 
@@ -47,14 +60,16 @@ La primera vez que abras la página se cargará el catálogo de ejemplo. Si pusi
 | `server.js` | Servidor para tu computadora (`npm start`) |
 | `api/index.js` | Función de Vercel (atiende `/api/*` y `/fotos/*`) |
 | `lib/app.js` | Lógica compartida: API, fotos y PIN |
-| `lib/almacen.js` | Guardado: archivo local o Upstash Redis según las variables |
+| `lib/almacen.js` | Guardado: archivo local, MongoDB o Upstash Redis según las variables |
 | `vercel.json` | Configuración de Vercel |
 | `public/` | La página (HTML, CSS, JS) |
 
 ### Variables de entorno
 
-| Variable | Dónde | Qué hace |
-|---|---|---|
-| `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Vercel (las crea Upstash) | Conexión a la base de datos. También valen `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` |
-| `POS_PIN` | Opcional, Vercel o PC | PIN para entrar a la tienda |
-| `PORT` | Opcional, PC | Puerto local (por defecto 3000) |
+| Variable | Qué hace |
+|---|---|
+| `MONGODB_URI` | Conexión a MongoDB Atlas. Si existe, se usa MongoDB |
+| `MONGODB_DB` | Opcional: nombre de la base de datos (por defecto `tienda`) |
+| `POS_PIN` | Opcional: PIN para entrar a la tienda |
+| `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Alternativa: Upstash Redis en lugar de MongoDB |
+| `PORT` | Opcional, solo en la PC: puerto local (por defecto 3000) |

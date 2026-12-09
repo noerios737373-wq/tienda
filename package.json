@@ -4,7 +4,13 @@
   "description": "Punto de venta simple para teléfono, iPad y PC",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "start:env": "node --env-file=.env server.js"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.0"
+  }
 }

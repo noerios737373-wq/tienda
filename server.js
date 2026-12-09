@@ -6,8 +6,20 @@ const manejar = require('./lib/app');
 
 const PORT = process.env.PORT || 3000;
 
-http.createServer(manejar).listen(PORT, '0.0.0.0', () => {
+const servidor = http.createServer(manejar);
+
+servidor.on('error', (e) => {
+  if (e.code === 'EADDRINUSE') {
+    console.error(`\n  ⚠️  El puerto ${PORT} ya está en uso: probablemente la tienda ya está abierta en otra terminal.`);
+    console.error(`  Ciérrala (Ctrl+C) o usa otro puerto, por ejemplo:  PORT=3001 npm start\n`);
+    process.exit(1);
+  }
+  throw e;
+});
+
+servidor.listen(PORT, '0.0.0.0', () => {
   console.log('\n  🛒 Punto de venta funcionando\n');
+  console.log(`  Datos guardados en:   ${process.env.MONGODB_URI ? 'MongoDB' : 'carpeta data/ (esta computadora)'}`);
   console.log(`  En esta computadora:  http://localhost:${PORT}`);
   for (const lista of Object.values(os.networkInterfaces())) {
     for (const red of lista || []) {
