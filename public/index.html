@@ -165,14 +165,29 @@
     </form>
   </dialog>
 
-  <dialog id="dlg-pin">
-    <form class="dlg">
-      <h2 class="con-ico"><svg class="ico" aria-hidden="true"><use href="#i-candado"/></svg>Ingresa el PIN</h2>
-      <input type="password" id="pin-valor" inputmode="numeric" autocomplete="current-password" required>
-      <p id="pin-error" style="color:var(--rojo);margin:0;font-weight:600"></p>
-      <button class="btn btn-principal btn-grande">Entrar</button>
-    </form>
-  </dialog>
+  <!-- PIN de entrada: pantalla completa con teclado numérico -->
+  <div class="pantalla-pin" id="pantalla-pin" hidden>
+    <div class="pin-caja">
+      <svg class="ico pin-candado" aria-hidden="true"><use href="#i-candado"/></svg>
+      <h2>Ingresa el PIN</h2>
+      <div class="pin-puntos" id="pin-puntos" aria-live="polite"></div>
+      <p class="pin-error" id="pin-error"></p>
+      <div class="teclado" id="teclado">
+        <button type="button" class="tecla" data-d="1"><span>1</span><small></small></button>
+        <button type="button" class="tecla" data-d="2"><span>2</span><small>ABC</small></button>
+        <button type="button" class="tecla" data-d="3"><span>3</span><small>DEF</small></button>
+        <button type="button" class="tecla" data-d="4"><span>4</span><small>GHI</small></button>
+        <button type="button" class="tecla" data-d="5"><span>5</span><small>JKL</small></button>
+        <button type="button" class="tecla" data-d="6"><span>6</span><small>MNO</small></button>
+        <button type="button" class="tecla" data-d="7"><span>7</span><small>PQRS</small></button>
+        <button type="button" class="tecla" data-d="8"><span>8</span><small>TUV</small></button>
+        <button type="button" class="tecla" data-d="9"><span>9</span><small>WXYZ</small></button>
+        <span></span>
+        <button type="button" class="tecla" data-d="0"><span>0</span></button>
+        <button type="button" class="tecla-borrar" id="pin-borrar">Borrar</button>
+      </div>
+    </div>
+  </div>
 
   <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 

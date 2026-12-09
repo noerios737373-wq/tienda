@@ -386,3 +386,39 @@ dialog.pantalla[open] { animation: entrar .2s ease; }
   .btn-libre { padding: 0; }
   .btn-libre span { display: none; }
 }
+
+/* ================= Pantalla de PIN ================= */
+.pantalla-pin {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+  padding: env(safe-area-inset-top, 0px) 24px env(safe-area-inset-bottom, 0px);
+  background: radial-gradient(120% 80% at 50% 0%, #6366f1 0%, #4338ca 45%, #1e1b4b 100%);
+  color: #fff; user-select: none; -webkit-user-select: none;
+}
+.pantalla-pin[hidden] { display: none; }
+.pin-caja { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 320px; }
+.pin-candado { width: 28px; height: 28px; opacity: .85; margin-bottom: 14px; }
+.pantalla-pin h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: .01em; }
+.pin-puntos { display: flex; gap: 18px; margin: 22px 0 6px; min-height: 16px; }
+.pin-puntos i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); transition: background .1s; }
+.pin-puntos i.lleno { background: #fff; }
+.pin-puntos.error { animation: sacudir .4s; }
+@keyframes sacudir { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+.pin-error { min-height: 1.3em; margin: 0 0 18px; font-size: .9rem; color: #fecaca; font-weight: 500; }
+
+.teclado { display: grid; grid-template-columns: repeat(3, 78px); gap: 16px 26px; justify-content: center; }
+.tecla {
+  width: 78px; height: 78px; border-radius: 50%; border: none; color: #fff;
+  background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
+  transition: background .15s;
+}
+.tecla span { font-size: 2rem; font-weight: 400; }
+.tecla small { font-size: .6rem; font-weight: 600; letter-spacing: .18em; color: rgba(255,255,255,.85); margin-top: 3px; min-height: .6rem; }
+.tecla:active { background: rgba(255,255,255,.45); transform: none; }
+.tecla-borrar { background: none; border: none; color: #fff; font-size: 1rem; height: 78px; }
+@media (max-height: 640px) {
+  .teclado { grid-template-columns: repeat(3, 68px); gap: 12px 22px; }
+  .tecla, .tecla-borrar { width: 68px; height: 68px; }
+  .tecla span { font-size: 1.7rem; }
+  .pin-puntos { margin-top: 16px; }
+}

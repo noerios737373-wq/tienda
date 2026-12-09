@@ -44,30 +44,61 @@ async function api(metodo, ruta, cuerpo) {
   const json = await res.json().catch(() => ({}));
   // La tienda tiene PIN y no lo tenemos (o cambió): pedirlo y reintentar
   if (res.status === 401 && json.pin) {
-    await pedirPin(localStorage.getItem('pin') ? 'PIN incorrecto, intenta de nuevo' : '');
+    await pedirPin(json.largo, localStorage.getItem('pin') ? 'PIN incorrecto' : '');
     return api(metodo, ruta, cuerpo);
   }
   if (!res.ok) throw new Error(json.error || 'Error de conexión');
   return json;
 }
 
+// ----- Pantalla de PIN (estilo teléfono): se envía solo al completar los dígitos -----
 let esperaPin = null;
-function pedirPin(mensaje) {
-  if (esperaPin) return esperaPin; // varias peticiones a la vez: un solo cuadro
+function pedirPin(largo = 4, mensaje = '') {
+  if (esperaPin) return esperaPin; // varias peticiones a la vez: una sola pantalla
   esperaPin = new Promise((resolve) => {
-    const dlg = $('#dlg-pin');
-    $('#pin-error').textContent = mensaje;
-    $('#pin-valor').value = '';
-    dlg.oncancel = (e) => e.preventDefault(); // no se puede cerrar sin PIN
-    dlg.showModal();
-    $('#pin-valor').focus();
-    dlg.querySelector('form').onsubmit = (e) => {
-      e.preventDefault();
-      localStorage.setItem('pin', $('#pin-valor').value.trim());
-      dlg.close();
+    const pantalla = $('#pantalla-pin');
+    let digitos = '';
+
+    const pintar = () => {
+      $('#pin-puntos').innerHTML = Array.from({ length: largo }, (_, i) => `<i class="${i < digitos.length ? 'lleno' : ''}"></i>`).join('');
+    };
+    const terminar = () => {
+      localStorage.setItem('pin', digitos);
+      pantalla.hidden = true;
+      document.removeEventListener('keydown', teclado);
       esperaPin = null;
       resolve();
     };
+    const escribir = (d) => {
+      if (digitos.length >= largo) return;
+      digitos += d;
+      $('#pin-error').textContent = '';
+      pintar();
+      if (digitos.length === largo) setTimeout(terminar, 120); // deja ver el último punto
+    };
+    const borrar = () => { digitos = digitos.slice(0, -1); pintar(); };
+    // En PC también se puede escribir con el teclado
+    const teclado = (e) => {
+      if (/^\d$/.test(e.key)) escribir(e.key);
+      else if (e.key === 'Backspace') borrar();
+    };
+
+    $('#teclado').onclick = (e) => {
+      const t = e.target.closest('.tecla');
+      if (t) escribir(t.dataset.d);
+    };
+    $('#pin-borrar').onclick = borrar;
+    document.addEventListener('keydown', teclado);
+
+    $('#pin-error').textContent = mensaje;
+    pintar();
+    pantalla.hidden = false;
+    if (mensaje) {
+      // PIN equivocado: sacudir los puntos como en el teléfono
+      const p = $('#pin-puntos');
+      p.classList.remove('error'); void p.offsetWidth; p.classList.add('error');
+      if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+    }
   });
   return esperaPin;
 }
