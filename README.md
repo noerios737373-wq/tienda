@@ -20,7 +20,6 @@ Para usarlo como app en iPhone/iPad: ábrelo en Safari → Compartir → **Agreg
 - **🛒 Vender:** toca los productos para agregarlos, ajusta cantidades con − / +, y pulsa **Cobrar**. Elige efectivo, tarjeta o transferencia; en efectivo te calcula el cambio. "Monto libre" sirve para cobrar algo que no está en la lista.
 - **📦 Productos:** agrega, edita o borra productos (foto, nombre, precio, categoría, inventario opcional). En el teléfono o iPad, el botón **Tomar o elegir foto** abre la cámara o la galería; la foto se reduce automáticamente antes de guardarse.
 - **📊 Ventas:** resumen del día (total, por método de pago, más vendido) y el detalle de cada venta. Una venta se puede anular y el inventario se devuelve.
-- **⚙️ Ajustes:** nombre de la tienda y símbolo de moneda.
 
 Los datos se guardan en `data/db.json` y las fotos que subas en `data/fotos/`. Para respaldar, copia la carpeta `data`.
 

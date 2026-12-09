@@ -166,7 +166,8 @@ input:focus { outline: 2px solid var(--primario); outline-offset: -1px; border-c
 }
 .cantidad span { min-width: 28px; text-align: center; font-weight: 700; }
 .subtotal { min-width: 70px; text-align: right; font-weight: 700; }
-.carrito-pie { padding: 14px 16px calc(14px + var(--abajo)); border-top: 1px solid var(--borde); display: grid; gap: 12px; }
+.carrito-pie { padding: 12px 14px calc(12px + var(--abajo)); border-top: 1px solid var(--borde); display: grid; gap: 10px; }
+.pago { display: grid; gap: 8px; }
 .total-fila { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.2rem; }
 .total-fila strong { font-size: 1.8rem; }
 
@@ -235,12 +236,26 @@ input:focus { outline: 2px solid var(--primario); outline-offset: -1px; border-c
 }
 
 /* ================= Ventas ================= */
-.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
-.cifra { background: var(--tarjeta); border-radius: var(--radio); padding: 14px; box-shadow: var(--sombra); }
-.cifra small { display: block; margin-bottom: 4px; }
-.cifra b { font-size: 1.5rem; }
+.resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.cifra { background: var(--tarjeta); border-radius: var(--radio); padding: 14px; box-shadow: var(--sombra); min-width: 0; }
+.cifra small { display: block; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cifra b { display: block; font-size: 1.5rem; white-space: nowrap; overflow: hidden; }
+.cifra .corto { display: none; }
 .cifra.destacada { background: var(--primario); color: #fff; }
 .cifra.destacada small { color: rgba(255,255,255,.85); }
+/* Siempre una sola fila: en pantallas angostas todo se hace más compacto */
+@media (max-width: 899px) {
+  .resumen { gap: 6px; }
+  .cifra { padding: 10px 8px; border-radius: 12px; }
+  .cifra b { font-size: clamp(.85rem, 3.6vw, 1.3rem); }
+  .cifra small { font-size: clamp(.62rem, 2.6vw, .8rem); }
+}
+@media (max-width: 599px) {
+  .resumen { grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 5px; }
+  .cifra { padding: 8px 6px; }
+  .cifra .largo { display: none; }
+  .cifra .corto { display: inline; }
+}
 
 .lista-ventas li { background: var(--tarjeta); border-radius: var(--radio); box-shadow: var(--sombra); overflow: hidden; }
 .lista-ventas details summary {
@@ -272,7 +287,6 @@ dialog::backdrop { background: rgba(17,24,39,.5); }
 .campo { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; }
 .dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
 
-.cobro-total { font-size: 2.8rem; font-weight: 800; text-align: center; color: var(--primario); }
 .metodos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .metodos input { position: absolute; opacity: 0; pointer-events: none; }
 .metodos span {
@@ -280,12 +294,6 @@ dialog::backdrop { background: rgba(17,24,39,.5); }
   border: 2px solid var(--borde); border-radius: 12px; font-weight: 600; font-size: .9rem; padding: 6px; cursor: pointer;
 }
 .metodos input:checked + span { border-color: var(--primario); background: #eef2ff; color: var(--primario); }
-#zona-efectivo { display: grid; gap: 10px; }
-#zona-efectivo input { font-size: 1.5rem; text-align: center; }
-.rapidos { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; }
-.rapidos button { border: 1px solid var(--borde); background: #f9fafb; border-radius: 10px; min-height: 48px; font-weight: 600; }
-.cambio { text-align: center; font-size: 1.5rem; font-weight: 700; color: var(--verde); padding: 8px; background: #f0fdf4; border-radius: 12px; }
-.cambio.falta { color: var(--rojo); background: #fef2f2; }
 
 
 /* ================= Aviso ================= */
@@ -326,3 +334,7 @@ dialog.pantalla[open] { animation: entrar .2s ease; }
 .foto-vista img { width: 100%; height: 100%; object-fit: cover; }
 #btn-quitar-foto { justify-self: center; margin-top: -10px; }
 .pantalla-cuerpo .btn-peligro { margin: 0; }
+
+/* ===== Forma de pago dentro del panel ===== */
+.pago .metodos span { min-height: 46px; font-size: .85rem; }
+.pago .pago .pago .pago 

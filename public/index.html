@@ -22,7 +22,6 @@
       <button class="pestana" data-vista="productos"><span class="ico">📦</span><span>Productos</span></button>
       <button class="pestana" data-vista="ventas"><span class="ico">📊</span><span>Ventas</span></button>
     </nav>
-    <button class="btn-icono" id="btn-ajustes" aria-label="Ajustes">⚙️</button>
   </header>
 
   <main>
@@ -43,8 +42,15 @@
           <button class="btn-icono solo-movil" id="btn-cerrar-carrito" aria-label="Cerrar">✕</button>
         </div>
         <ul class="carrito-lista" id="carrito-lista"></ul>
-        <div class="carrito-pie">
+        <div class="carrito-pie" id="zona-pago">
           <div class="total-fila"><span>Total</span><strong id="carrito-total">$0</strong></div>
+          <div class="pago">
+            <div class="metodos">
+              <label><input type="radio" name="metodo" value="efectivo" checked><span>💵 Efectivo</span></label>
+              <label><input type="radio" name="metodo" value="tarjeta"><span>💳 Tarjeta</span></label>
+              <label><input type="radio" name="metodo" value="transferencia"><span>📱 Transfer.</span></label>
+            </div>
+          </div>
           <button class="btn btn-principal btn-grande" id="btn-cobrar">Cobrar</button>
         </div>
       </aside>
@@ -78,29 +84,6 @@
   </main>
 
   <!-- ============ DIÁLOGOS ============ -->
-  <dialog id="dlg-cobrar">
-    <form method="dialog" class="dlg">
-      <h2>Cobrar</h2>
-      <div class="cobro-total" id="cobro-total">$0</div>
-      <div class="metodos">
-        <label><input type="radio" name="metodo" value="efectivo" checked><span>💵 Efectivo</span></label>
-        <label><input type="radio" name="metodo" value="tarjeta"><span>💳 Tarjeta</span></label>
-        <label><input type="radio" name="metodo" value="transferencia"><span>📱 Transferencia</span></label>
-      </div>
-      <div id="zona-efectivo">
-        <label class="campo">¿Con cuánto paga?
-          <input type="number" id="recibido" inputmode="decimal" min="0" step="0.01" placeholder="0">
-        </label>
-        <div class="rapidos" id="billetes"></div>
-        <div class="cambio" id="cambio">Cambio: $0</div>
-      </div>
-      <div class="dlg-botones">
-        <button value="cancelar" class="btn btn-secundario" formnovalidate>Cancelar</button>
-        <button value="ok" class="btn btn-principal btn-grande" id="btn-confirmar-cobro">✓ Confirmar venta</button>
-      </div>
-    </form>
-  </dialog>
-
   <dialog id="dlg-libre">
     <form method="dialog" class="dlg">
       <h2>Monto libre</h2>
@@ -160,22 +143,6 @@
       <input type="password" id="pin-valor" inputmode="numeric" autocomplete="current-password" required>
       <p id="pin-error" style="color:var(--rojo);margin:0;font-weight:600"></p>
       <button class="btn btn-principal btn-grande">Entrar</button>
-    </form>
-  </dialog>
-
-  <dialog id="dlg-ajustes">
-    <form method="dialog" class="dlg">
-      <h2>Ajustes</h2>
-      <label class="campo">Nombre de la tienda
-        <input type="text" id="aj-tienda" maxlength="40" required>
-      </label>
-      <label class="campo">Símbolo de moneda
-        <input type="text" id="aj-moneda" maxlength="4" required>
-      </label>
-      <div class="dlg-botones">
-        <button value="cancelar" class="btn btn-secundario" formnovalidate>Cancelar</button>
-        <button value="ok" class="btn btn-principal">Guardar</button>
-      </div>
     </form>
   </dialog>
 

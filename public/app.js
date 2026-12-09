@@ -85,6 +85,7 @@ function mostrarVista(nombre) {
   $$('.vista').forEach((v) => v.classList.toggle('activa', v.id === 'vista-' + nombre));
   cerrarCarritoMovil();
   window.scrollTo(0, 0);
+  if (nombre === 'ventas') ajustarCifras();
   recargar();
 }
 $$('.pestana').forEach((b) => b.addEventListener('click', () => mostrarVista(b.dataset.vista)));
@@ -234,6 +235,7 @@ function pintarCarrito() {
   $('#barra-total').textContent = dinero(total);
   $('#barra-cobro').classList.toggle('vacia', !carrito.length);
   $('#barra-cobro small').textContent = carrito.length ? 'Toca para cobrar' : 'Agrega productos';
+  actualizarPago();
   if (!carrito.length) cerrarCarritoMovil();
 }
 
@@ -277,70 +279,41 @@ alEnviar('#dlg-libre', () => {
   return true;
 });
 
-// ----- Cobrar -----
-$('#btn-cobrar').addEventListener('click', abrirCobro);
+// ----- Cobrar (dentro del panel "Venta actual") -----
+function metodoElegido() { return $('#zona-pago input[name="metodo"]:checked').value; }
 
-function abrirCobro() {
-  if (!carrito.length) return;
-  const total = totalCarrito();
-  $('#cobro-total').textContent = dinero(total);
-  $('#dlg-cobrar').querySelector('input[value="efectivo"]').checked = true;
-  $('#recibido').value = '';
-  $('#recibido').placeholder = dinero(total) + ' (exacto)';
-
-  // Botones rápidos: exacto y billetes redondos por encima del total
-  const opciones = [total];
-  for (const paso of [10, 20, 50, 100, 200, 500, 1000]) {
-    const v = Math.ceil(total / paso) * paso;
-    if (v > total && !opciones.includes(v)) opciones.push(v);
-  }
-  $('#billetes').innerHTML = opciones.slice(0, 5)
-    .map((v, i) => `<button type="button" data-v="${v}">${i === 0 ? 'Exacto' : dinero(v)}</button>`).join('');
-
-  actualizarCobro();
-  $('#dlg-cobrar').showModal();
-  $('#btn-confirmar-cobro').focus();
+// Muestra los métodos de pago solo cuando hay algo que cobrar
+function actualizarPago() {
+  $('#zona-pago .pago').style.display = carrito.length ? '' : 'none';
 }
 
-function metodoElegido() { return $('#dlg-cobrar').querySelector('input[name="metodo"]:checked').value; }
+let cobrando = false;
+$('#btn-cobrar').addEventListener('click', cobrar);
 
-function actualizarCobro() {
-  const efectivo = metodoElegido() === 'efectivo';
-  $('#zona-efectivo').style.display = efectivo ? '' : 'none';
-  const total = totalCarrito();
-  const recibido = $('#recibido').value === '' ? total : redondear($('#recibido').value);
-  const cambio = redondear(recibido - total);
-  const el = $('#cambio');
-  el.classList.toggle('falta', cambio < 0);
-  el.textContent = cambio < 0 ? `Faltan ${dinero(-cambio)}` : `Cambio: ${dinero(cambio)}`;
-}
-
-$('#dlg-cobrar').addEventListener('change', actualizarCobro);
-$('#recibido').addEventListener('input', actualizarCobro);
-$('#billetes').addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-v]');
-  if (!b) return;
-  $('#recibido').value = b.dataset.v;
-  actualizarCobro();
-});
-
-alEnviar('#dlg-cobrar', async () => {
-  const total = totalCarrito();
+async function cobrar() {
+  if (!carrito.length || cobrando) return;
   const metodo = metodoElegido();
-  const recibido = metodo === 'efectivo' && $('#recibido').value !== '' ? redondear($('#recibido').value) : total;
-  if (recibido < total) return aviso('El pago no alcanza', 'error');
 
-  const venta = await api('POST', 'ventas', {
-    metodo, recibido,
-    items: carrito.map(({ productoId, nombre, precio, cantidad }) => ({ productoId, nombre, precio, cantidad })),
-  });
-  carrito = [];
-  guardarCarrito();
-  cerrarCarritoMovil();
-  await recargar();
-  aviso(venta.cambio > 0 ? `✓ Venta lista · Cambio ${dinero(venta.cambio)}` : '✓ Venta registrada', 'ok');
-  return true;
-});
+  cobrando = true;
+  $('#btn-cobrar').disabled = true;
+  try {
+    const venta = await api('POST', 'ventas', {
+      metodo,
+      items: carrito.map(({ productoId, nombre, precio, cantidad }) => ({ productoId, nombre, precio, cantidad })),
+    });
+    carrito = [];
+    guardarCarrito();
+    $('#zona-pago input[value="efectivo"]').checked = true;
+    cerrarCarritoMovil();
+    await recargar();
+    aviso('✓ Venta registrada', 'ok');
+  } catch (err) {
+    aviso(err.message, 'error');
+  } finally {
+    cobrando = false;
+    pintarCarrito();
+  }
+}
 
 // ================= PRODUCTOS =================
 $('#buscar-productos').addEventListener('input', pintarProductos);
@@ -488,18 +461,15 @@ function pintarVentas() {
   const suma = (lista) => redondear(lista.reduce((s, v) => s + v.total, 0));
   const porMetodo = (m) => suma(validas.filter((v) => v.metodo === m));
 
-  // Producto más vendido del día
-  const conteo = {};
-  validas.forEach((v) => v.items.forEach((i) => { conteo[i.nombre] = (conteo[i.nombre] || 0) + i.cantidad; }));
-  const top = Object.entries(conteo).sort((a, b) => b[1] - a[1])[0];
-
-  $('#resumen').innerHTML = `
-    <div class="cifra destacada"><small>Total vendido</small><b>${dinero(suma(validas))}</b></div>
-    <div class="cifra"><small>Ventas</small><b>${validas.length}</b></div>
-    <div class="cifra"><small>💵 Efectivo</small><b>${dinero(porMetodo('efectivo'))}</b></div>
-    <div class="cifra"><small>💳 Tarjeta</small><b>${dinero(porMetodo('tarjeta'))}</b></div>
-    <div class="cifra"><small>📱 Transferencia</small><b>${dinero(porMetodo('transferencia'))}</b></div>
-    <div class="cifra"><small>⭐ Más vendido</small><b style="font-size:1.05rem">${top ? `${escapar(top[0])} (${top[1]})` : '—'}</b></div>`;
+  // Etiqueta larga para pantallas anchas y corta para teléfono
+  const cifra = (largo, corto, valor, clase = '') =>
+    `<div class="cifra ${clase}"><small><span class="largo">${largo}</span><span class="corto">${corto}</span></small><b>${valor}</b></div>`;
+  $('#resumen').innerHTML =
+    cifra('Total vendido', 'Total', dinero(suma(validas)), 'destacada') +
+    cifra('💵 Efectivo', '💵 Efect.', dinero(porMetodo('efectivo'))) +
+    cifra('💳 Tarjeta', '💳 Tarj.', dinero(porMetodo('tarjeta'))) +
+    cifra('📱 Transferencia', '📱 Transf.', dinero(porMetodo('transferencia')));
+  ajustarCifras();
 
   $('#lista-ventas').innerHTML = delDia.length
     ? delDia.map((v) => {
@@ -517,7 +487,7 @@ function pintarVentas() {
                 <table>${v.items.map((i) => `<tr><td>${i.cantidad}× ${escapar(i.nombre)}</td><td>${dinero(i.precio * i.cantidad)}</td></tr>`).join('')}</table>
                 <p>
                   <span class="etiqueta">${NOMBRE_METODO[v.metodo] || v.metodo}</span>
-                  ${v.metodo === 'efectivo' ? ` Recibido ${dinero(v.recibido)} · Cambio ${dinero(v.cambio)}` : ''}
+                  ${v.metodo === 'efectivo' && v.cambio > 0 ? ` Recibido ${dinero(v.recibido)} · Cambio ${dinero(v.cambio)}` : ''}
                   ${v.anulada ? ' <span class="etiqueta roja">Anulada</span>' : ''}
                 </p>
                 ${v.anulada ? '' : `<button class="btn btn-peligro" data-anular="${v.id}">Anular venta</button>`}
@@ -528,6 +498,19 @@ function pintarVentas() {
     : '<li class="vacio" style="display:block;box-shadow:none;background:none">No hay ventas este día</li>';
 }
 
+// Reduce la letra de cada cifra hasta que el monto quepa completo en su recuadro
+function ajustarCifras() {
+  for (const b of $$('#resumen .cifra b')) {
+    b.style.fontSize = '';
+    let tam = parseFloat(getComputedStyle(b).fontSize);
+    while (b.scrollWidth > b.clientWidth && tam > 9) {
+      tam -= 0.5;
+      b.style.fontSize = tam + 'px';
+    }
+  }
+}
+window.addEventListener('resize', () => { if ($('#vista-ventas').classList.contains('activa')) ajustarCifras(); });
+
 $('#lista-ventas').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-anular]');
   if (!b || !confirm('¿Anular esta venta? El inventario se devolverá.')) return;
@@ -536,19 +519,6 @@ $('#lista-ventas').addEventListener('click', async (e) => {
     await recargar();
     aviso('Venta anulada');
   } catch (err) { aviso(err.message, 'error'); }
-});
-
-// ================= AJUSTES =================
-$('#btn-ajustes').addEventListener('click', () => {
-  $('#aj-tienda').value = datos.config.tienda;
-  $('#aj-moneda').value = datos.config.moneda;
-  $('#dlg-ajustes').showModal();
-});
-alEnviar('#dlg-ajustes', async () => {
-  await api('PUT', 'config', { tienda: $('#aj-tienda').value, moneda: $('#aj-moneda').value });
-  await recargar();
-  aviso('✓ Ajustes guardados', 'ok');
-  return true;
 });
 
 // ================= Diálogos =================
