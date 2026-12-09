@@ -15,12 +15,31 @@
   <title>Punto de venta</title>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-carrito" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6.2"/></symbol>
+    <symbol id="i-paquete" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></symbol>
+    <symbol id="i-grafica" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V6"/><path d="M17 16v-8"/></symbol>
+    <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-dinero" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.4-1-1.6-1.7-3-1.7-1.7 0-3 .9-3 2.1 0 2.8 6 1.4 6 4.3 0 1.2-1.3 2.1-3 2.1-1.4 0-2.6-.7-3-1.7"/><path d="M12 6v1.5M12 16.5V18"/></symbol>
+    <symbol id="i-billete" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></symbol>
+    <symbol id="i-transferencia" viewBox="0 0 24 24"><path d="m17 3 4 4-4 4"/><path d="M21 7H8"/><path d="m7 21-4-4 4-4"/><path d="M3 17h13"/></symbol>
+    <symbol id="i-camara" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+    <symbol id="i-atras" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  </svg>
   <header class="barra-superior">
     <h1 id="nombre-tienda">Punto de venta</h1>
     <nav class="pestanas" aria-label="Secciones">
-      <button class="pestana activa" data-vista="vender"><span class="ico">🛒</span><span>Vender</span></button>
-      <button class="pestana" data-vista="productos"><span class="ico">📦</span><span>Productos</span></button>
-      <button class="pestana" data-vista="ventas"><span class="ico">📊</span><span>Ventas</span></button>
+      <button class="pestana activa" data-vista="vender"><svg class="ico" aria-hidden="true"><use href="#i-carrito"/></svg><span>Vender</span></button>
+      <button class="pestana" data-vista="productos"><svg class="ico" aria-hidden="true"><use href="#i-paquete"/></svg><span>Productos</span></button>
+      <button class="pestana" data-vista="ventas"><svg class="ico" aria-hidden="true"><use href="#i-grafica"/></svg><span>Ventas</span></button>
     </nav>
   </header>
 
@@ -29,7 +48,13 @@
     <section class="vista activa" id="vista-vender">
       <div class="catalogo">
         <div class="buscador">
-          <input type="search" id="buscar" placeholder="🔍 Buscar producto…" autocomplete="off">
+          <div class="campo-buscar">
+            <svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg>
+            <input type="search" id="buscar" placeholder="Buscar producto…" autocomplete="off">
+          </div>
+          <button class="btn-libre" id="btn-libre" type="button" title="Cobrar un monto libre" aria-label="Monto libre">
+            <svg class="ico" aria-hidden="true"><use href="#i-dinero"/></svg><span>Monto libre</span>
+          </button>
         </div>
         <div class="chips" id="categorias"></div>
         <div class="rejilla" id="rejilla-productos"></div>
@@ -39,16 +64,16 @@
         <div class="carrito-cabecera">
           <h2>Venta actual</h2>
           <button class="btn-texto" id="btn-vaciar">Vaciar</button>
-          <button class="btn-icono solo-movil" id="btn-cerrar-carrito" aria-label="Cerrar">✕</button>
+          <button class="btn-icono solo-movil" id="btn-cerrar-carrito" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
         </div>
         <ul class="carrito-lista" id="carrito-lista"></ul>
         <div class="carrito-pie" id="zona-pago">
           <div class="total-fila"><span>Total</span><strong id="carrito-total">$0</strong></div>
           <div class="pago">
             <div class="metodos">
-              <label><input type="radio" name="metodo" value="efectivo" checked><span>💵 Efectivo</span></label>
-              <label><input type="radio" name="metodo" value="tarjeta"><span>💳 Tarjeta</span></label>
-              <label><input type="radio" name="metodo" value="transferencia"><span>📱 Transfer.</span></label>
+              <label><input type="radio" name="metodo" value="efectivo" checked><span><svg class="ico" aria-hidden="true"><use href="#i-billete"/></svg>Efectivo</span></label>
+              <label><input type="radio" name="metodo" value="tarjeta"><span><svg class="ico" aria-hidden="true"><use href="#i-tarjeta"/></svg>Tarjeta</span></label>
+              <label><input type="radio" name="metodo" value="transferencia"><span><svg class="ico" aria-hidden="true"><use href="#i-transferencia"/></svg>Transfer.</span></label>
             </div>
           </div>
           <button class="btn btn-principal btn-grande" id="btn-cobrar">Cobrar</button>
@@ -65,7 +90,10 @@
     <!-- ============ PRODUCTOS ============ -->
     <section class="vista" id="vista-productos">
       <div class="vista-cabecera">
-        <input type="search" id="buscar-productos" placeholder="🔍 Buscar…" autocomplete="off">
+        <div class="campo-buscar">
+          <svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg>
+          <input type="search" id="buscar-productos" placeholder="Buscar…" autocomplete="off">
+        </div>
         <button class="btn btn-principal" id="btn-nuevo-producto">+ Nuevo producto</button>
       </div>
       <ul class="lista-productos" id="lista-productos"></ul>
@@ -74,9 +102,9 @@
     <!-- ============ VENTAS ============ -->
     <section class="vista" id="vista-ventas">
       <div class="vista-cabecera">
-        <button class="btn btn-secundario" id="dia-anterior" aria-label="Día anterior">◀</button>
+        <button class="btn btn-secundario" id="dia-anterior" aria-label="Día anterior"><svg class="ico" aria-hidden="true"><use href="#i-izq"/></svg></button>
         <input type="date" id="fecha-ventas">
-        <button class="btn btn-secundario" id="dia-siguiente" aria-label="Día siguiente">▶</button>
+        <button class="btn btn-secundario" id="dia-siguiente" aria-label="Día siguiente"><svg class="ico" aria-hidden="true"><use href="#i-der"/></svg></button>
       </div>
       <div class="resumen" id="resumen"></div>
       <ul class="lista-ventas" id="lista-ventas"></ul>
@@ -103,13 +131,13 @@
   <dialog id="dlg-producto" class="pantalla">
     <form method="dialog" id="form-producto">
       <div class="pantalla-cabecera">
-        <button value="cancelar" class="btn-icono" formnovalidate aria-label="Volver">←</button>
+        <button value="cancelar" class="btn-icono" formnovalidate aria-label="Volver"><svg class="ico" aria-hidden="true"><use href="#i-atras"/></svg></button>
         <h2 id="producto-titulo">Nuevo producto</h2>
         <button value="ok" class="btn btn-principal">Guardar</button>
       </div>
       <div class="pantalla-cuerpo">
         <label class="foto-grande" id="foto-vista-cont">
-          <div class="foto-vista" id="foto-vista"><span>📷</span></div>
+          <div class="foto-vista" id="foto-vista"><svg class="ico" aria-hidden="true"><use href="#i-camara"/></svg></div>
           <span class="btn btn-secundario" id="txt-foto">Tomar o elegir foto</span>
           <input type="file" id="input-foto" accept="image/*" hidden>
         </label>
@@ -139,7 +167,7 @@
 
   <dialog id="dlg-pin">
     <form class="dlg">
-      <h2>🔒 Ingresa el PIN</h2>
+      <h2 class="con-ico"><svg class="ico" aria-hidden="true"><use href="#i-candado"/></svg>Ingresa el PIN</h2>
       <input type="password" id="pin-valor" inputmode="numeric" autocomplete="current-password" required>
       <p id="pin-error" style="color:var(--rojo);margin:0;font-weight:600"></p>
       <button class="btn btn-principal btn-grande">Entrar</button>

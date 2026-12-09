@@ -7,6 +7,8 @@ const COLORES = ['#ef4444', '#f97316', '#f59e0b', '#16a34a', '#14b8a6', '#3b82f6
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
+// Ícono del set (ver los <symbol> al inicio de index.html)
+const ico = (nombre, clase = '') => `<svg class="ico ${clase}" aria-hidden="true"><use href="#i-${nombre}"/></svg>`;
 
 // ================= Utilidades =================
 function escapar(t) {
@@ -29,7 +31,7 @@ function fechaLocal(d = new Date()) {
 let temporizadorAviso;
 function aviso(texto, tipo = '') {
   const el = $('#aviso');
-  el.textContent = texto;
+  el.innerHTML = (tipo === 'ok' ? ico('check') : tipo === 'error' ? ico('alerta') : '') + `<span>${escapar(texto)}</span>`;
   el.className = `aviso visible ${tipo}`;
   clearTimeout(temporizadorAviso);
   temporizadorAviso = setTimeout(() => el.classList.remove('visible'), tipo === 'error' ? 6000 : 2200);
@@ -128,23 +130,19 @@ $('#categorias').addEventListener('click', (e) => {
 
 $('#buscar').addEventListener('input', pintarRejilla);
 
-// Imagen del producto: foto si tiene; si no (o si la foto no carga), emoji o la inicial sobre su color
-function respaldoImagen(emoji, letra) {
-  return emoji ? `<span class="emoji">${escapar(emoji)}</span>` : `<span class="letra">${escapar(letra)}</span>`;
-}
+// Imagen del producto: la foto si tiene; si no (o si no carga), un ícono neutro
+function respaldoImagen(icono = 'paquete') { return ico(icono); }
 function imagenProducto(p, extra = '') {
-  if (!p) return `<span class="imagen ${extra}" style="--color:#9ca3af">${respaldoImagen('🏷️')}</span>`;
-  const letra = p.nombre.charAt(0).toUpperCase();
-  return `<span class="imagen ${extra}" style="--color:${p.color}" data-emoji="${escapar(p.emoji)}" data-letra="${escapar(letra)}">${
-    p.foto ? `<img src="${escapar(p.foto)}" alt="" loading="lazy" draggable="false">` : respaldoImagen(p.emoji, letra)
+  if (!p) return `<span class="imagen ${extra}">${respaldoImagen('etiqueta')}</span>`;
+  return `<span class="imagen ${extra}">${
+    p.foto ? `<img src="${escapar(p.foto)}" alt="" loading="lazy" draggable="false">` : respaldoImagen()
   }</span>`;
 }
 // Si una foto no carga (por ejemplo, sin internet), mostrar el respaldo
 document.addEventListener('error', (e) => {
   const img = e.target;
   if (img.tagName !== 'IMG' || !img.parentElement?.classList.contains('imagen')) return;
-  const cont = img.parentElement;
-  cont.innerHTML = respaldoImagen(cont.dataset.emoji, cont.dataset.letra);
+  img.parentElement.innerHTML = respaldoImagen();
 }, true);
 
 function pintarRejilla() {
@@ -172,16 +170,14 @@ function pintarRejilla() {
   }).join('');
 
   if (!lista.length) {
-    html = `<p class="vacio">${datos.productos.length ? 'No se encontraron productos.' : 'Aún no hay productos. Agrégalos en la pestaña 📦 Productos.'}</p>`;
+    html = `<p class="vacio">${datos.productos.length ? 'No se encontraron productos.' : 'Aún no hay productos. Agrégalos en la pestaña Productos.'}</p>`;
   }
-  html += `<button class="producto libre" id="btn-libre"><span class="imagen"><span class="emoji">✏️</span></span><span class="texto"><span class="nombre">Monto libre</span><span class="precio">Otro importe</span></span></button>`;
   $('#rejilla-productos').innerHTML = html;
 }
 
 $('#rejilla-productos').addEventListener('click', (e) => {
   const tarjeta = e.target.closest('.producto');
   if (!tarjeta) return;
-  if (tarjeta.id === 'btn-libre') return abrirMontoLibre();
   const p = datos.productos.find((x) => x.id === tarjeta.dataset.id);
   if (p) agregar({ clave: p.id, productoId: p.id, nombre: p.nombre, precio: p.precio });
 });
@@ -224,7 +220,7 @@ function pintarCarrito() {
           </div>
           <div class="subtotal">${dinero(i.precio * i.cantidad)}</div>
         </li>`).join('')
-    : '<li class="vacio" style="border:none;display:block">Toca un producto para agregarlo 👆</li>';
+    : `<li class="vacio carrito-vacio" style="border:none">${ico('carrito')}<span>Toca un producto para agregarlo</span></li>`;
 
   $('#carrito-total').textContent = dinero(total);
   $('#btn-cobrar').disabled = !carrito.length;
@@ -265,6 +261,7 @@ $('#btn-cerrar-carrito').addEventListener('click', cerrarCarritoMovil);
 function cerrarCarritoMovil() { $('#carrito').classList.remove('abierto'); }
 
 // ----- Monto libre -----
+$('#btn-libre').addEventListener('click', abrirMontoLibre);
 function abrirMontoLibre() {
   $('#libre-precio').value = '';
   $('#libre-nombre').value = '';
@@ -306,7 +303,7 @@ async function cobrar() {
     $('#zona-pago input[value="efectivo"]').checked = true;
     cerrarCarritoMovil();
     await recargar();
-    aviso('✓ Venta registrada', 'ok');
+    aviso('Venta registrada', 'ok');
   } catch (err) {
     aviso(err.message, 'error');
   } finally {
@@ -369,7 +366,7 @@ let fotoNueva = null;  // dataURL recién tomada / elegida
 
 function pintarFotoForm() {
   const src = fotoNueva || fotoActual;
-  $('#foto-vista').innerHTML = src ? `<img src="${escapar(src)}" alt="">` : '<span>📷</span>';
+  $('#foto-vista').innerHTML = src ? `<img src="${escapar(src)}" alt="">` : ico('camara');
   $('#btn-quitar-foto').style.display = src ? '' : 'none';
   $('#txt-foto').textContent = src ? 'Cambiar foto' : 'Tomar o elegir foto';
 }
@@ -426,7 +423,7 @@ alEnviar('#dlg-producto', async () => {
   if (productoEditando) await api('PUT', 'productos/' + productoEditando.id, cuerpo);
   else await api('POST', 'productos', cuerpo);
   await recargar();
-  aviso('✓ Producto guardado', 'ok');
+  aviso('Producto guardado', 'ok');
   return true;
 });
 
@@ -452,7 +449,8 @@ function moverDia(delta) {
 $('#dia-anterior').addEventListener('click', () => moverDia(-1));
 $('#dia-siguiente').addEventListener('click', () => moverDia(1));
 
-const NOMBRE_METODO = { efectivo: '💵 Efectivo', tarjeta: '💳 Tarjeta', transferencia: '📱 Transferencia' };
+const NOMBRE_METODO = { efectivo: 'Efectivo', tarjeta: 'Tarjeta', transferencia: 'Transferencia' };
+const ICONO_METODO = { efectivo: 'billete', tarjeta: 'tarjeta', transferencia: 'transferencia' };
 
 function pintarVentas() {
   const dia = $('#fecha-ventas').value;
@@ -462,13 +460,13 @@ function pintarVentas() {
   const porMetodo = (m) => suma(validas.filter((v) => v.metodo === m));
 
   // Etiqueta larga para pantallas anchas y corta para teléfono
-  const cifra = (largo, corto, valor, clase = '') =>
-    `<div class="cifra ${clase}"><small><span class="largo">${largo}</span><span class="corto">${corto}</span></small><b>${valor}</b></div>`;
+  const cifra = (icono, largo, corto, valor, clase = '') =>
+    `<div class="cifra ${clase}"><small>${icono ? ico(icono) : ''}<span class="largo">${largo}</span><span class="corto">${corto}</span></small><b>${valor}</b></div>`;
   $('#resumen').innerHTML =
-    cifra('Total vendido', 'Total', dinero(suma(validas)), 'destacada') +
-    cifra('💵 Efectivo', '💵 Efect.', dinero(porMetodo('efectivo'))) +
-    cifra('💳 Tarjeta', '💳 Tarj.', dinero(porMetodo('tarjeta'))) +
-    cifra('📱 Transferencia', '📱 Transf.', dinero(porMetodo('transferencia')));
+    cifra('', 'Total vendido', 'Total', dinero(suma(validas)), 'destacada') +
+    cifra('billete', 'Efectivo', 'Efect.', dinero(porMetodo('efectivo'))) +
+    cifra('tarjeta', 'Tarjeta', 'Tarj.', dinero(porMetodo('tarjeta'))) +
+    cifra('transferencia', 'Transferencia', 'Transf.', dinero(porMetodo('transferencia')));
   ajustarCifras();
 
   $('#lista-ventas').innerHTML = delDia.length
@@ -486,7 +484,7 @@ function pintarVentas() {
               <div class="venta-cuerpo">
                 <table>${v.items.map((i) => `<tr><td>${i.cantidad}× ${escapar(i.nombre)}</td><td>${dinero(i.precio * i.cantidad)}</td></tr>`).join('')}</table>
                 <p>
-                  <span class="etiqueta">${NOMBRE_METODO[v.metodo] || v.metodo}</span>
+                  <span class="etiqueta">${ico(ICONO_METODO[v.metodo] || 'billete')}${NOMBRE_METODO[v.metodo] || v.metodo}</span>
                   ${v.metodo === 'efectivo' && v.cambio > 0 ? ` Recibido ${dinero(v.recibido)} · Cambio ${dinero(v.cambio)}` : ''}
                   ${v.anulada ? ' <span class="etiqueta roja">Anulada</span>' : ''}
                 </p>
